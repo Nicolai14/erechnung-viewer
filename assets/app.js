@@ -6,9 +6,10 @@
 --------------------------------------------------------------------------- */
 
 const CONFIG = {
-  // Endpoint fuer Pro-Interesse + Analytics. Wird spaeter gesetzt (Cloudflare Worker).
-  signupEndpoint: "",
-  countEndpoint: "",
+  // Reichweitenzaehlung: anonyme Ereigniszaehler (kein Cookie, keine personenbez. Daten).
+  counterBase: "https://api.counterapi.dev/v1/erechnung-viewer",
+  // Pro-Vormerkung: Formular-Backend (leitet die E-Mail an unseren Posteingang).
+  signupEndpoint: "https://formsubmit.co/ajax/6gze8r4md17w@web-library.net",
   demoUrl: "samples/demo.xml"
 };
 
@@ -477,14 +478,16 @@ proForm.addEventListener("submit", async (e) => {
   let ok = false;
   if (CONFIG.signupEndpoint) {
     try {
-      const r = await fetch(CONFIG.signupEndpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, source: "pro_waitlist" }) });
-      ok = r.ok;
+      const r = await fetch(CONFIG.signupEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify({ email, source: "pro_waitlist", _subject: "Neue Pro-Vormerkung (E-Rechnungs-Viewer)", _template: "table", _captcha: "false" })
+      });
+      const j = await r.json().catch(() => ({}));
+      ok = r.ok && (j.success === "true" || j.success === true);
     } catch (e) { ok = false; }
-  } else {
-    // Endpoint noch nicht konfiguriert: Interesse lokal/per Zaehlung registrieren
-    ok = true;
   }
-  count("pro_signup", email ? "with_email" : "no_email");
+  count("pro_signup");
   proNote.textContent = ok ? "Vielen Dank. Wir melden uns, sobald die Funktion verfügbar ist." : "Das hat nicht geklappt. Bitte später erneut versuchen.";
   if (ok) { proNote.classList.add("ok"); proForm.reset(); }
   btn.disabled = false;
@@ -492,13 +495,16 @@ proForm.addEventListener("submit", async (e) => {
 
 document.querySelector(".nav-pro").addEventListener("click", () => count("pro_nav_click", "header"));
 
-/* leichte, anonyme Ereigniszaehlung (kein Cookie, keine personenbez. Daten) */
+/* leichte, anonyme Ereigniszaehlung (kein Cookie, keine personenbez. Daten).
+   Inkrementiert einen benannten Zaehler per Bild-GET (kein CORS-Preflight). */
 function count(event, label) {
   try {
-    if (!CONFIG.countEndpoint) return;
-    const body = JSON.stringify({ e: event, l: label || "", p: location.pathname });
-    if (navigator.sendBeacon) navigator.sendBeacon(CONFIG.countEndpoint, body);
-    else fetch(CONFIG.countEndpoint, { method: "POST", body, keepalive: true });
+    if (!CONFIG.counterBase) return;
+    let key = String(event || "").replace(/[^a-z0-9_]/gi, "").slice(0, 40);
+    if (label) { const l = String(label).replace(/[^a-z0-9_]/gi, "").slice(0, 24); if (l) key += "_" + l; }
+    if (!key) return;
+    const img = new Image();
+    img.src = CONFIG.counterBase + "/" + key + "/up?t=" + Date.now();
   } catch (e) {}
 }
-count("pageview", "home");
+count("pageview");
