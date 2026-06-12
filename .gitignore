@@ -1,0 +1,5 @@
+node_modules/
+package.json
+package-lock.json
+samples/xrechnung_ubl_gross.xml
+samples/xrechnung_cii.xml

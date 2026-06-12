@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>E-Rechnung anzeigen &ndash; XRechnung &amp; ZUGFeRD lesbar machen | im Browser, ohne Upload</title>
+<meta name="description" content="XRechnung und ZUGFeRD kostenlos lesbar machen. Die E-Rechnung wird direkt in Ihrem Browser geöffnet, keine Datei wird hochgeladen. Sofort, privat, ohne Anmeldung.">
+<link rel="canonical" href="https://erechnung.prochtec.de/">
+<meta property="og:title" content="E-Rechnung anzeigen &ndash; XRechnung &amp; ZUGFeRD lesbar machen">
+<meta property="og:description" content="XML-E-Rechnung in eine lesbare Rechnung verwandeln. Komplett im Browser, keine Datei verlässt Ihren Rechner.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://erechnung.prochtec.de/">
+<meta property="og:locale" content="de_DE">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%233538cd'/><path d='M9 7h10l4 4v14H9z' fill='none' stroke='white' stroke-width='2' stroke-linejoin='round'/><path d='M12 16h8M12 20h8M12 12h4' stroke='white' stroke-width='2' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header class="site-head">
+  <a class="brand" href="/">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="28" height="28"><rect width="32" height="32" rx="7" fill="#3538cd"/><path d="M9 7h10l4 4v14H9z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M12 16h8M12 20h8M12 12h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>
+    </span>
+    <span>E-Rechnung<b>.viewer</b></span>
+  </a>
+  <nav class="head-nav">
+    <a href="#tool">Tool</a>
+    <a href="#faq">FAQ</a>
+    <a href="#pro" class="nav-pro">Stapel &amp; Archiv</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">XRechnung &middot; ZUGFeRD &middot; XML</p>
+      <h1>E-Rechnung öffnen und lesbar machen &ndash; direkt im Browser.</h1>
+      <p class="lede">Sie haben eine E-Rechnung als XML bekommen und sehen nur Code? Ziehen Sie die Datei hier hinein. Sie wird sofort in eine klare, ausdruckbare Rechnung verwandelt.</p>
+      <p class="trust-row">
+        <span class="trust-pill" data-good>Keine Datei wird hochgeladen</span>
+        <span class="trust-pill">Kostenlos</span>
+        <span class="trust-pill">Ohne Anmeldung</span>
+      </p>
+    </div>
+  </section>
+
+  <section id="tool" class="tool">
+    <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="E-Rechnung auswählen oder hierher ziehen">
+      <input type="file" id="fileInput" accept=".xml,.pdf,text/xml,application/xml,application/pdf" hidden>
+      <div class="dz-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="46" height="46"><path d="M24 31V11M24 11l-7 7M24 11l7 7" fill="none" stroke="#3538cd" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 31v4a2 2 0 002 2h26a2 2 0 002-2v-4" fill="none" stroke="#3538cd" stroke-width="2.4" stroke-linecap="round"/></svg>
+      </div>
+      <p class="dz-main">E-Rechnung hierher ziehen</p>
+      <p class="dz-sub">oder <button type="button" id="browseBtn" class="linkbtn">Datei auswählen</button> &middot; XRechnung (.xml) und ZUGFeRD (.pdf)</p>
+      <p class="dz-privacy">Die Verarbeitung passiert ausschließlich auf Ihrem Gerät.</p>
+    </div>
+    <p class="dz-error" id="errorBox" hidden></p>
+    <p class="dz-sample">Keine Datei zur Hand? <button type="button" class="linkbtn" id="demoBtn">Beispiel-Rechnung ansehen</button></p>
+  </section>
+
+  <section id="result" class="result" hidden aria-live="polite"></section>
+
+  <section class="howto" id="how">
+    <h2>So funktioniert es</h2>
+    <div class="cards">
+      <div class="card"><span class="step">1</span><h3>Datei hineinziehen</h3><p>XML der XRechnung oder PDF der ZUGFeRD-Rechnung auswählen.</p></div>
+      <div class="card"><span class="step">2</span><h3>Sofort lesbar</h3><p>Verkäufer, Positionen, Steuern und Summen erscheinen als klare Rechnung.</p></div>
+      <div class="card"><span class="step">3</span><h3>Drucken oder als PDF speichern</h3><p>Über die Druckfunktion archivieren oder weitergeben.</p></div>
+    </div>
+  </section>
+
+  <section id="pro" class="pro">
+    <div class="pro-inner">
+      <p class="eyebrow">Für Buchhaltung &amp; Steuerbüros</p>
+      <h2>Viele Rechnungen auf einmal &ndash; und GoBD-konform archivieren</h2>
+      <p class="lede">Der kostenlose Viewer zeigt eine Rechnung. Wer regelmäßig E-Rechnungen empfängt, braucht mehr: ganze Stapel auf einmal in lesbare PDFs umwandeln und ein revisionssicheres, GoBD-konformes Archiv mit Protokoll erzeugen.</p>
+      <ul class="pro-list">
+        <li>Bis zu 100 XML/ZUGFeRD-Dateien gleichzeitig</li>
+        <li>Sammel-Export als durchsuchbares PDF und ZIP</li>
+        <li>GoBD-Archiv mit Index und Prüfprotokoll</li>
+        <li>Weiterhin: Verarbeitung im Browser, keine Datei verlässt Ihr Gerät</li>
+      </ul>
+      <form id="proForm" class="pro-form">
+        <label for="proEmail" class="visually-hidden">E-Mail-Adresse</label>
+        <input type="email" id="proEmail" name="email" placeholder="Ihre E-Mail-Adresse" required autocomplete="email">
+        <button type="submit" class="btn-primary" id="proSubmit">Frühen Zugang vormerken</button>
+      </form>
+      <p class="pro-note" id="proNote">Unverbindlich. Wir melden uns, sobald die Stapel-Funktion verfügbar ist. Keine Werbung.</p>
+    </div>
+  </section>
+
+  <section id="faq" class="faq">
+    <h2>Häufige Fragen</h2>
+    <details><summary>Was ist eine E-Rechnung (XRechnung / ZUGFeRD)?</summary><p>Eine E-Rechnung ist eine Rechnung in einem strukturierten, maschinenlesbaren Format. XRechnung ist eine reine XML-Datei, ZUGFeRD ist ein PDF mit eingebetteter XML. Seit dem 1. Januar 2025 müssen Unternehmen in Deutschland solche Rechnungen empfangen können.</p></details>
+    <details><summary>Werden meine Rechnungsdaten hochgeladen?</summary><p>Nein. Das Tool liest und verarbeitet die Datei ausschließlich in Ihrem Browser über JavaScript. Es findet kein Upload auf einen Server statt. Sie können das Internet nach dem Laden der Seite sogar trennen.</p></details>
+    <details><summary>Kostet das etwas?</summary><p>Das Anzeigen einzelner E-Rechnungen ist kostenlos und ohne Anmeldung. Für die Stapelverarbeitung und das GoBD-Archiv ist eine kostenpflichtige Funktion in Vorbereitung.</p></details>
+    <details><summary>Ist das eine Steuer- oder Rechtsberatung?</summary><p>Nein. Dieses Tool zeigt den Inhalt Ihrer E-Rechnung an. Es ersetzt keine steuerliche oder rechtliche Beratung.</p></details>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <p>&copy; 2026 E-Rechnung.viewer</p>
+  <nav>
+    <a href="impressum.html">Impressum</a>
+    <a href="datenschutz.html">Datenschutz</a>
+  </nav>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
