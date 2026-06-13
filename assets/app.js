@@ -495,16 +495,14 @@ proForm.addEventListener("submit", async (e) => {
 
 document.querySelector(".nav-pro").addEventListener("click", () => count("pro_nav_click", "header"));
 
-/* leichte, anonyme Ereigniszaehlung (kein Cookie, keine personenbez. Daten).
-   Inkrementiert einen benannten Zaehler per Bild-GET (kein CORS-Preflight). */
+/* Datenschutz: ausschliesslich ein anonymer Seitenaufruf-Zaehler beim Laden.
+   Beim Anzeigen/Verarbeiten einer Rechnung wird bewusst KEINE Anfrage gesendet -
+   das Tool funktioniert dann sogar offline. */
 function count(event, label) {
   try {
-    if (!CONFIG.counterBase) return;
-    let key = String(event || "").replace(/[^a-z0-9_]/gi, "").slice(0, 40);
-    if (label) { const l = String(label).replace(/[^a-z0-9_]/gi, "").slice(0, 24); if (l) key += "_" + l; }
-    if (!key) return;
+    if (!CONFIG.counterBase || event !== "pageview") return;
     const img = new Image();
-    img.src = CONFIG.counterBase + "/" + key + "/up?t=" + Date.now();
+    img.src = CONFIG.counterBase + "/pageview/up?t=" + Date.now();
   } catch (e) {}
 }
 count("pageview");
